@@ -1,0 +1,16 @@
+package src.br.com.patterns.behavioral.command.example;
+
+public class PasteCommand extends Command {
+
+    public PasteCommand(Application app, Editor editor) {
+        super(app, editor);
+    }
+
+
+    @Override
+    public boolean execute() {
+        saveBackup();
+        editor.replaceSelection(app.getClipboard());
+        return true;
+    }
+}
